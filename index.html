@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디에이치 갤러리 근처 와규 맛집 가이드</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            background: linear-gradient(135deg, #1a0a00 0%, #2d1a0a 40%, #0a0a0a 100%);
+            padding: 80px 40px 60px;
+            text-align: center;
+            border-bottom: 1px solid #3a2a1a;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(200,120,50,0.06) 0%, transparent 50%);
+            animation: glow 8s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(30px, -20px); }
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            position: relative;
+        }
+        .hero h1 span { color: #e8913a; }
+        .hero .subtitle {
+            margin-top: 14px;
+            font-size: 1rem;
+            color: #999;
+            font-weight: 300;
+            position: relative;
+        }
+        .hero .badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 24px;
+            border: 1px solid #e8913a;
+            border-radius: 50px;
+            color: #e8913a;
+            font-size: 0.85rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        /* ── Container ── */
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+        /* ── Notice ── */
+        .notice {
+            margin: 40px auto;
+            max-width: 960px;
+            padding: 20px 28px;
+            background: linear-gradient(135deg, #1c1208, #14100a);
+            border-left: 4px solid #e8913a;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.92rem;
+            color: #ccc;
+        }
+        .notice strong { color: #e8913a; }
+
+        /* ── Section Title ── */
+        .section-label {
+            text-align: center;
+            margin: 56px 0 8px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #666;
+            font-weight: 500;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 16px;
+            margin-bottom: 36px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .card:hover { border-color: #3a2a1a; }
+
+        .card-header {
+            padding: 32px 32px 24px;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .card-header .rank {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #e8913a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .card-header .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(232,145,58,0.12);
+            color: #e8913a;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+        .card-header .distance {
+            background: #1a1a1a;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .card-header .distance .num {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #e8913a;
+        }
+        .card-header .distance .unit {
+            font-size: 0.72rem;
+            color: #888;
+        }
+
+        .card-body { padding: 28px 32px; }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .info-item {
+            background: #0d0d0d;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid #1a1a1a;
+        }
+        .info-item .label {
+            font-size: 0.72rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .info-item .value {
+            font-size: 0.92rem;
+            color: #ddd;
+            font-weight: 400;
+        }
+
+        /* Menu Table */
+        .menu-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 24px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+        .menu-table td {
+            padding: 10px 0;
+            border-bottom: 1px solid #141414;
+            font-size: 0.88rem;
+        }
+        .menu-table td:first-child { color: #ccc; }
+        .menu-table td:last-child {
+            text-align: right;
+            color: #e8913a;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Pros & Cons */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .pros { background: rgba(76,175,80,0.06); border: 1px solid rgba(76,175,80,0.15); }
+        .cons { background: rgba(244,67,54,0.05); border: 1px solid rgba(244,67,54,0.12); }
+        .pros h4, .cons h4 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .pros h4 { color: #66bb6a; }
+        .cons h4 { color: #ef5350; }
+        .pros li, .cons li {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 6px;
+            margin-left: 16px;
+        }
+
+        /* Booking */
+        .booking {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .booking a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-catch {
+            background: #e8913a;
+            color: #000;
+        }
+        .btn-catch:hover { background: #f0a050; }
+        .btn-naver {
+            background: #1ec800;
+            color: #fff;
+        }
+        .btn-naver:hover { background: #22d900; }
+
+        /* ── Comparison ── */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto 60px;
+            font-size: 0.85rem;
+        }
+        .compare-table th {
+            background: #1a1a1a;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.72rem;
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 2px solid #2a2a2a;
+        }
+        .compare-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #161616;
+            color: #bbb;
+        }
+        .compare-table tr:hover td { background: #0f0f0f; }
+        .compare-table .highlight { color: #e8913a; font-weight: 600; }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #1a1a1a;
+            color: #444;
+            font-size: 0.78rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero { padding: 60px 20px 40px; }
+            .hero h1 { font-size: 1.6rem; }
+            .card-header { flex-direction: column; }
+            .info-grid, .pros-cons { grid-template-columns: 1fr; }
+            .card-body { padding: 20px; }
+            .booking { flex-direction: column; }
+            .booking a { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+    <h1>🥩 디에이치 갤러리 근처<br><span>와규 맛집</span> 가이드</h1>
+    <p class="subtitle">서울 강남구 강남대로 632 · 신사역 인근 · 저녁 기준 · 도보권</p>
+    <div class="badge">2026.03.26 기준 · 전체 도보 이동 가능</div>
+</section>
+
+<!-- ════════ NOTICE ════════ -->
+<div class="container">
+    <div class="notice">
+        ⚠️ <strong>야키니쿠 규</strong>가 휴무일이므로, 동일 도보권 내 대체 맛집인 <strong>소양탐정</strong>을 1번으로 선정했습니다.<br>
+        3곳 모두 디에이치 갤러리에서 <strong>도보 10분 이내</strong>로 차를 탈 필요가 없습니다.
+    </div>
+</div>
+
+<!-- ════════ RESTAURANT CARDS ════════ -->
+<div class="container">
+    <p class="section-label">Dinner Selection</p>
+    <h2 class="section-title">엄선된 3곳</h2>
+
+    <!-- ──── 1. 소양탐정 ──── -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <div class="rank">★ 대체 추천 #1 — 야키니쿠 규 대체</div>
+                <h2>소양탐정</h2>
+                <span class="tag">숙성 와규 + 프렌치랙 · 가로수길</span>
+            </div>
+            <div class="distance">
+                <div class="num">5분</div>
+                <div class="unit">도보</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">주소</div>
+                    <div class="value">서울 강남구 도산대로15길 11 지하1층</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">저녁 영업</div>
+                    <div class="value">월~토 16:00 ~ 02:00 (L.O 01:30)<br>일요일 휴무</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">전화</div>
+                    <div class="value">0507-1434-6664</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">평점</div>
+                    <div class="value">다이닝코드 ★4.5 · 캐치테이블 등록</div>
+                </div>
+            </div>
+
+            <div class="menu-title">📋 저녁 주요 메뉴</div>
+            <table class="menu-table">
+                <tr><td>소양탐정 Set (2인) — 숙성 와규 안창살 120g + 엘본립 200g + 프렌치랙 200g + 식사</td><td>89,000원</td></tr>
+                <tr><td>소양갈비 Set (2인/Bar 전용) — 양갈비 + 소갈비</td><td>59,000원</td></tr>
+                <tr><td>알등심 / 채끝등심 (숙성 한우 1++)</td><td>48,000원</td></tr>
+                <tr><td>새우살 (숙성 한우 1++ / 한정판매)</td><td>시가</td></tr>
+                <tr><td>프렌치랙 단품</td><td>29,000원</td></tr>
+            </table>
+
+            <div class="pros-cons">
+                <div class="pros">
+                    <h4>✓ 장점</h4>
+                    <ul>
+                        <li>디에이치 갤러리에서 <b>도보 5분</b>, 야키니쿠 규와 거의 같은 거리</li>
+                        <li>숙성 와규 안창살 + 프렌치랙 조합의 <b>독보적인 메뉴 구성</b></li>
+                        <li>소양탐정 Set 89,000원으로 2인 와규+양고기 동시에 즐김</li>
+                        <li>가로수길 지하 공간의 <b>무드 있는 바(Bar) 감성</b> 인테리어</li>
+                        <li><b>새벽 2시까지</b> 영업 → 늦은 저녁·2차 활용 우수</li>
+                        <li>엑소 카이 등 셀럽 방문 맛집으로 검증된 퀄리티</li>
+                        <li>발렛파킹 5,000원</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h4>✗ 단점</h4>
+                    <ul>
+                        <li><b>일요일 휴무</b> — 야키니쿠 규와 동일 (일요일이면 2·3번 대안)</li>
+                        <li>지하 매장이라 자연광 없음</li>
+                        <li>일본식 야키니쿠가 아닌 <b>한식 숯불구이</b> 스타일</li>
+                        <li>와규 전용이 아닌 소+양 복합 콘셉트</li>
+                        <li>인기 시간대 예약 필수, 워크인 어려울 수 있음</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="booking">
+                <a href="https://app.catchtable.co.kr/ct/shop/soyangtamjung" target="_blank" class="btn-catch">캐치테이블 예약</a>
+                <a href="https://naver.me/5WOz729Q" target="_blank" class="btn-naver">네이버 예약</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ──── 2. 흑우정 ──── -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <div class="rank">#2 — 최상급 퀄리티</div>
+                <h2>흑우정 압구정로데오점</h2>
+                <span class="tag">0.1% A5 순종 와규 · 1++ 한우 · 연중무휴</span>
+            </div>
+            <div class="distance">
+                <div class="num">10분</div>
+                <div class="unit">도보</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">주소</div>
+                    <div class="value">서울 강남구 도산대로57길 7, 2층</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">저녁 영업</div>
+                    <div class="value">매일 11:00~22:00 (연중무휴)<br>L.O 21:00 / 일요일 ~21:00</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">전화</div>
+                    <div class="value">0507-1366-5412</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">평점</div>
+                    <div class="value">다이닝코드 맛 ★5.0 · 캐치테이블 ★4.6</div>
+                </div>
+            </div>
+
+            <div class="menu-title">📋 저녁 주요 메뉴</div>
+            <table class="menu-table">
+                <tr><td>흑 Set — 꽃갈비살 200g + 소갈비살 200g + 수제양념왕갈비 250g + 또띠아</td><td>95,900원</td></tr>
+                <tr><td>시그니처 2~3인 Set (800g) — 와규 꽃갈비살 + 프렌치랙 + 왕갈비 + 브레드</td><td>165,000원</td></tr>
+                <tr><td>시그니처 3~4인 Set (1.3kg)</td><td>259,000원</td></tr>
+                <tr><td>0.1% 순종 와규 꽃갈빗살 (100g)</td><td>32,800원</td></tr>
+                <tr><td>찐 흑우 왕갈비탕 (일 20그릇 한정)</td><td>16,000원</td></tr>
+            </table>
+
+            <div class="pros-cons">
+                <div class="pros">
+                    <h4>✓ 장점</h4>
+                    <ul>
+                        <li><b>0.1% 최상위 등급</b> A5 순종 와규 — 국내 최고 수준 퀄리티</li>
+                        <li>다이닝코드 맛 <b>5.0</b>, 캐치테이블 <b>4.6</b> 압도적 평점</li>
+                        <li><b>연중무휴</b> — 일요일·공휴일에도 이용 가능</li>
+                        <li>식스센스 방영 맛집, 블랙티슈브레드 쌈 시그니처 메뉴</li>
+                        <li>와인 콜키지 1병 무료 이벤트 진행 중</li>
+                        <li>최대 70명 대관 가능, 룸 보유</li>
+                        <li>디에이치 갤러리에서 <b>도보 10분</b> (압구정로데오 방향)</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h4>✗ 단점</h4>
+                    <ul>
+                        <li>세트 기준 <b>2인 10~16만원</b>으로 가격대 높음</li>
+                        <li><b>22시 마감</b>으로 저녁 마감이 이른 편</li>
+                        <li>1·3번 대비 도보 거리가 약간 더 있음</li>
+                        <li>와규 전문보다 한우+와규+앵거스 종합 성격</li>
+                        <li>주말 저녁 예약 경쟁 치열</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="booking">
+                <a href="https://app.catchtable.co.kr/ct/shop/heukwoojeongapgujeongrodeo" target="_blank" class="btn-catch">캐치테이블 예약</a>
+                <a href="https://naver.me/FGp5G0Gy" target="_blank" class="btn-naver">네이버 예약</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ──── 3. 청기와타운 ──── -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <div class="rank">#3 — 가성비 + 가장 가까움</div>
+                <h2>청기와타운 신사역점</h2>
+                <span class="tag">프리미엄 왕갈비 · LA 한인타운 감성 · 콜키지 프리</span>
+            </div>
+            <div class="distance">
+                <div class="num">3분</div>
+                <div class="unit">도보</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">주소</div>
+                    <div class="value">서울 강남구 강남대로 598 보람빌딩 1층</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">저녁 영업</div>
+                    <div class="value">매일 11:30~23:00 (L.O 22:00)<br>연중무휴</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">전화</div>
+                    <div class="value">0507-1327-8111</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">평점</div>
+                    <div class="value">캐치테이블 ★4.6 (503) · 테이블링 ★4.3</div>
+                </div>
+            </div>
+
+            <div class="menu-title">📋 저녁 주요 메뉴</div>
+            <table class="menu-table">
+                <tr><td>15cm 마늘왕갈비 (2인분 단위)</td><td>31,000원</td></tr>
+                <tr><td>15cm 수원왕갈비 (2인분 단위)</td><td>31,000원</td></tr>
+                <tr><td>15cm 생왕갈비</td><td>36,000원</td></tr>
+                <tr><td>서울양념갈비</td><td>28,000원</td></tr>
+                <tr><td>빗살로스 (투뿔급)</td><td>28,000원</td></tr>
+                <tr><td>투움바 무생채 볶음밥</td><td>15,000원</td></tr>
+            </table>
+
+            <div class="pros-cons">
+                <div class="pros">
+                    <h4>✓ 장점</h4>
+                    <ul>
+                        <li>디에이치 갤러리에서 <b>도보 3분</b> — 3곳 중 가장 가까움</li>
+                        <li>2인 기준 <b>6~7만원대</b>로 3곳 중 최고 가성비</li>
+                        <li><b>연중무휴</b> — 어떤 요일이든 방문 가능</li>
+                        <li>LA 한인타운 콘셉트의 <b>힙한 인테리어</b></li>
+                        <li>콜키지 프리, 생일 혜택 등 이벤트 다양</li>
+                        <li>캐치테이블 리뷰 503개, ★4.6 검증된 맛</li>
+                        <li>23시까지 영업으로 여유로운 저녁</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h4>✗ 단점</h4>
+                    <ul>
+                        <li>와규 전문점이 아닌 <b>갈비 전문점</b> — 와규 부위 선택 제한적</li>
+                        <li>1·2번 대비 고기 등급(퀄리티)은 한 단계 아래</li>
+                        <li>프랜차이즈 느낌이 있어 프리미엄 감성은 약함</li>
+                        <li>인기 시간대 웨이팅 발생 가능</li>
+                        <li>숙성 와규 특수부위 메뉴는 없음</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="booking">
+                <a href="https://app.catchtable.co.kr/ct/shop/bluerooftownshinsa" target="_blank" class="btn-catch">캐치테이블 예약</a>
+                <a href="https://naver.me/xvF7GQHZ" target="_blank" class="btn-naver">네이버 예약</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════ COMPARISON TABLE ════════ -->
+<div class="container">
+    <p class="section-label">Comparison</p>
+    <h2 class="section-title">한눈에 비교</h2>
+
+    <table class="compare-table">
+        <thead>
+            <tr>
+                <th>구분</th>
+                <th>소양탐정</th>
+                <th>흑우정</th>
+                <th>청기와타운</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>도보 거리</td>
+                <td>5분</td>
+                <td>10분</td>
+                <td class="highlight">3분 ⭐</td>
+            </tr>
+            <tr>
+                <td>저녁 마감</td>
+                <td class="highlight">새벽 2시 ⭐</td>
+                <td>22시</td>
+                <td>23시</td>
+            </tr>
+            <tr>
+                <td>2인 저녁 예산</td>
+                <td>8.9~12만원</td>
+                <td>9.6~16.5만원</td>
+                <td class="highlight">6~7만원 ⭐</td>
+            </tr>
+            <tr>
+                <td>고기 퀄리티</td>
+                <td>숙성 와규+프렌치랙</td>
+                <td class="highlight">0.1% A5 와규 ⭐</td>
+                <td>프리미엄 왕갈비</td>
+            </tr>
+            <tr>
+                <td>분위기</td>
+                <td class="highlight">바(Bar) 무드 ⭐</td>
+                <td>고급 청담 다이닝</td>
+                <td>LA 힙한 감성</td>
+            </tr>
+            <tr>
+                <td>콜키지</td>
+                <td>유료</td>
+                <td>와인 1병 무료</td>
+                <td class="highlight">무료 ⭐</td>
+            </tr>
+            <tr>
+                <td>휴무일</td>
+                <td>일요일</td>
+                <td class="highlight">연중무휴 ⭐</td>
+                <td class="highlight">연중무휴 ⭐</td>
+            </tr>
+            <tr>
+                <td>캐치테이블</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>✅</td>
+            </tr>
+            <tr>
+                <td>네이버 예약</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>✅</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ════════ RECOMMENDATION ════════ -->
+<div class="container">
+    <div class="notice" style="border-left-color: #66bb6a; margin-bottom: 60px;">
+        💡 <strong>추천 요약</strong><br><br>
+        · <strong>야키니쿠 규와 가장 유사한 경험</strong> (와규 특수부위 + 분위기) → <strong>소양탐정</strong><br>
+        · <strong>최상급 와규 퀄리티 + 일요일도 가능</strong> → <strong>흑우정</strong><br>
+        · <strong>가장 가까움 + 가성비 + 무휴</strong> → <strong>청기와타운 신사역점</strong><br><br>
+        ※ 야키니쿠 규가 일요일 휴무라면, 소양탐정도 일요일 휴무이므로 <strong>일요일에는 흑우정 또는 청기와타운</strong>을 추천드립니다.
+    </div>
+</div>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+    <p>본 보고서는 2026년 3월 26일 기준 온라인 정보를 바탕으로 작성되었습니다.</p>
+    <p>영업시간·메뉴·가격은 변동될 수 있으니, 방문 전 예약 링크에서 최신 정보를 확인해주세요.</p>
+</footer>
+
+</body>
+</html>
